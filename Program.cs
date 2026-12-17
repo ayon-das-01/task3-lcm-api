@@ -39,7 +39,6 @@ bool TryParseNatural(string? raw, out BigInteger value)
     return BigInteger.TryParse(trimmed, out value) && value >= BigInteger.One;
 }
 
-// Matches any path ending with your email slug, e.g. /app/md_smith2_m_srv_com
 app.MapGet("/{**path}", (string? path, HttpRequest request) =>
 {
     if (string.IsNullOrEmpty(path) || !path.EndsWith(emailSlug, StringComparison.Ordinal))
